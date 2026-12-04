@@ -1,59 +1,81 @@
-# PJFRONTEND
+# Product & Category Management Website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+## 1. Giới thiệu dự án
 
-## Development server
+Đây là dự án cá nhân xây dựng website quản lý sản phẩm và danh mục. Hệ thống cung cấp giao diện hỗ trợ người dùng quản lý thông tin sản phẩm và thực hiện các thao tác cần thiết trên website.
 
-To start a local development server, run:
+Dự án được phát triển bằng Angular 20 và TypeScript, tập trung vào việc xây dựng giao diện và triển khai các chức năng quản lý dữ liệu.
+
+## 2. Chức năng chính
+
+### Authentication
+- Đăng nhập tài khoản.
+- Đăng ký tài khoản.
+
+### Product Management
+- Hiển thị danh sách sản phẩm.
+- Thêm sản phẩm mới.
+- Chỉnh sửa thông tin sản phẩm.
+- Xóa sản phẩm.
+- Tìm kiếm sản phẩm.
+
+### Category Management
+- Hiển thị danh sách danh mục.
+- Thêm danh mục.
+- Chỉnh sửa thông tin danh mục.
+
+### User Interface
+- Giao diện Header.
+- Thanh điều hướng Sidebar.
+- Footer.
+- Trang Home và các trang chức năng.
+
+## 3. Công nghệ sử dụng
+
+- **Frontend:** Angular 20, TypeScript, HTML, CSS.
+- **UI Library:** Angular Material, Bootstrap Icons.
+- **Backend:** Node.js, Express.
+- **Database & Data Access:** MySQL, TypeORM, Firebase/Firestore.
+
+## 4. Cài đặt và chạy dự án
+
+### Yêu cầu
+- Node.js và npm.
+- Angular CLI 20.
+
+### Bước 1: Clone repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+```
+
+### Bước 2: Di chuyển vào thư mục dự án
+
+```bash
+cd <PROJECT_FOLDER>
+```
+
+### Bước 3: Cài đặt các thư viện
+
+```bash
+npm install
+```
+
+### Bước 4: Khởi chạy dự án
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Sau khi khởi chạy thành công, mở trình duyệt và truy cập:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 5. Thông tin dự án
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Project Type:** Personal Project
+- **Role:** Frontend Developer
+- **Framework:** Angular 20
+- **Version:** 1.0.0
