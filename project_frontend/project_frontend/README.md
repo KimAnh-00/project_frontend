@@ -46,13 +46,13 @@ Dự án được phát triển bằng Angular 20 và TypeScript, tập trung v�
 ### Bước 1: Clone repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/KimAnh-00/PJFrontend.git
 ```
 
 ### Bước 2: Di chuyển vào thư mục dự án
 
 ```bash
-cd <PROJECT_FOLDER>
+cd PJFrontend
 ```
 
 ### Bước 3: Cài đặt các thư viện
