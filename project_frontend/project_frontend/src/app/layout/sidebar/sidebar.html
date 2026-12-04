@@ -1,0 +1,64 @@
+<nav id="sidebarMenu"
+     class="d-flex flex-column p-3 text-white"
+     style="width: 260px; height: 770px; background: linear-gradient(180deg, #0d1b2a, #1b263b);">
+
+  <!-- USER INFO -->
+  <div *ngIf="user$ | async as user" class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
+    <img
+      [src]="user.photoURL || 'https://ui-avatars.com/api/?name=' + user.email"
+      class="rounded-circle me-3"
+      width="42"
+      height="42"
+      alt="Avatar"
+    />
+
+    <div class="lh-sm">
+      <div class="fw-semibold">
+        {{ user.displayName || user.email }}
+      </div>
+      <small class="text-light opacity-75">{{ user.email }}</small>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <ul class="nav nav-pills flex-column gap-1 mb-auto">
+
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center px-3 py-2 rounded-3"
+         routerLink="/home"
+         routerLinkActive="active bg-primary">
+        <i class="fas fa-home me-3"></i>
+        <span>Home</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center px-3 py-2 rounded-3"
+         routerLink="/product"
+         routerLinkActive="active bg-primary">
+        <i class="fas fa-box-open me-3"></i>
+        <span>Products</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link text-white d-flex align-items-center px-3 py-2 rounded-3"
+         routerLink="/category"
+         routerLinkActive="active bg-primary">
+        <i class="fas fa-tags me-3"></i>
+        <span>Categories</span>
+      </a>
+    </li>
+
+  </ul>
+
+  <!-- LOGOUT -->
+  <div class="pt-3 border-top border-secondary">
+    <button class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
+            (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
+      Logout
+    </button>
+  </div>
+
+</nav>

@@ -1,0 +1,48 @@
+<nav class="sb-topnav navbar navbar-expand shadow-sm"
+     style="background: linear-gradient(180deg, #0d1b2a, #1b263b); color: white;">
+
+  <!-- Brand -->
+  <a class="navbar-brand ps-3 text-white" href="#">Shoes Shop</a>
+
+  <!-- Sidebar toggle -->
+  <button class="btn btn-link btn-sm text-white me-3" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- User dropdown -->
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item dropdown" *ngIf="user$ | async as user">
+      <a
+        class="nav-link dropdown-toggle d-flex align-items-center"
+        id="navbarDropdown"
+        href="#"
+        role="button"
+        data-bs-toggle="dropdown"
+        style="color: white;"
+      >
+        <img
+          *ngIf="user.photoURL; else defaultAvatar"
+          [src]="user.photoURL"
+          class="rounded-circle"
+          style="width:32px; height:32px;"
+        />
+        <ng-template #defaultAvatar>
+          <i class="fas fa-user-circle fa-2x text-white"></i>
+        </ng-template>
+      </a>
+
+      <ul class="dropdown-menu dropdown-menu-end"
+          aria-labelledby="navbarDropdown"
+          style="background: linear-gradient(180deg, #1b263b, #0d1b2a); border-radius: 0.5rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.3);">
+        <li>
+          <h6 class="dropdown-header text-white">{{ user.displayName || user.email }}</h6>
+        </li>
+        <li><a class="dropdown-item text-white" href="#">Settings</a></li>
+        <li><a class="dropdown-item text-white" href="#">Activity Log</a></li>
+        <li><hr class="dropdown-divider bg-secondary"/></li>
+        <li><a class="dropdown-item text-white" (click)="logout()">Logout</a></li>
+      </ul>
+    </li>
+  </ul>
+
+</nav>

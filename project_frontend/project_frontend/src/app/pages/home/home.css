@@ -1,0 +1,37 @@
+/* Nền tổng */
+.home-bg {
+  background-color: #eef1f5;
+}
+
+/* Welcome card */
+.welcome-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Stats card */
+.stat-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Action card */
+.action-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: all 0.25s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.18);
+}
+
+/* Icon */
+.action-icon {
+  font-size: 26px;
+  color: #0d6efd;
+}

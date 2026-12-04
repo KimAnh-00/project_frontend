@@ -1,0 +1,266 @@
+<div class="container-fluid px-4 py-4 bg-light min-vh-100">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 fw-bold text-dark mb-0">
+      <i class="fas fa-box me-2 text-primary"></i> Quản lý Sản phẩm
+    </h1>
+
+    <button
+      type="button"
+      class="btn btn-primary btn-lg px-4 rounded-3 shadow-sm"
+      (click)="openAddModal()">
+      <i class="fas fa-plus me-2"></i> Thêm sản phẩm
+    </button>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-3">
+      <form (ngSubmit)="onSearchSubmit()" class="d-flex gap-3 align-items-center">
+        <div class="position-relative" style="max-width: 500px; width: 100%;">
+          <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+          <input
+            type="text"
+            class="form-control form-control-lg ps-5 rounded-pill"
+            placeholder="Tìm theo tên, danh mục, trạng thái..."
+            [(ngModel)]="searchQuery"
+            [ngModelOptions]="{standalone: true}"
+          />
+        </div>
+
+        <button class="btn btn-primary btn-lg px-4 rounded-pill">
+          Tìm
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-primary text-white">
+          <tr>
+            <th style="width: 60px;">#</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Mô tả</th>
+            <th class="text-center">SL</th>
+            <th class="text-end">Giá</th>
+            <th class="text-center">Giảm</th>
+            <th class="text-center">Trạng thái</th>
+            <th class="text-center" style="width: 120px;">Thao tác</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="(filteredProducts$ | async)?.length === 0">
+            <td colspan="9" class="text-center py-5 text-muted">
+              <i class="fas fa-box-open fa-2x mb-2"></i>
+              <div>Chưa có sản phẩm</div>
+            </td>
+          </tr>
+
+          <tr *ngFor="let product of filteredProducts$ | async; let i = index">
+            <td class="text-muted">{{ i + 1 }}</td>
+            <td class="fw-semibold">{{ product.name }}</td>
+            <td class="text-muted">{{ getCategoryName(product.categoryId) }}</td>
+
+            <td class="text-muted small product-desc" title="{{ product.description }}">
+              {{ product.description || '—' }}
+            </td>
+
+            <td class="text-center fw-bold">{{ product.quantity }}</td>
+            <td class="text-end fw-bold text-primary">
+              {{ product.price | number:'1.0-0' }} ₫
+            </td>
+
+            <td class="text-center">
+              <span *ngIf="(product.discountPercent ?? 0) > 0" class="badge bg-warning text-dark px-3">
+                -{{ product.discountPercent }}%
+              </span>
+              <span *ngIf="(product.discountPercent ?? 0) === 0" class="text-muted">—</span>
+            </td>
+
+            <td class="text-center">
+              <span
+                class="badge px-3 py-2"
+                [ngClass]="product.status === ProductStatus.AVAILABLE ? 'bg-success' : 'bg-secondary'">
+                {{ product.status === ProductStatus.AVAILABLE ? 'Còn hàng' : 'Hết hàng' }}
+              </span>
+            </td>
+
+            <td class="text-center">
+              <button
+                class="btn btn-outline-primary btn-sm rounded-circle me-1"
+                (click)="openUpdateModal(product.id)">
+                <i class="fas fa-edit"></i>
+              </button>
+
+              <button
+                class="btn btn-outline-danger btn-sm rounded-circle"
+                (click)="openDeleteModal(product.id)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= ADD MODAL ================= -->
+<div class="modal fade" id="addItemModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="fw-bold mb-0">Thêm sản phẩm</h5>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="addForm" class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tên sản phẩm</label>
+            <input class="form-control" formControlName="name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Danh mục</label>
+            <select class="form-select" formControlName="categoryId">
+              <option value="">-- Chọn danh mục --</option>
+              <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Trạng thái</label>
+            <select class="form-select" formControlName="status">
+              <option [value]="ProductStatus.AVAILABLE">Còn hàng</option>
+              <option [value]="ProductStatus.OUT_OF_STOCK">Hết hàng</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Mô tả</label>
+            <textarea rows="3" class="form-control" formControlName="description" placeholder="Mô tả ngắn về sản phẩm"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Số lượng</label>
+            <input type="number" class="form-control" formControlName="quantity">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Giá</label>
+            <input type="number" class="form-control" formControlName="price">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Giảm (%)</label>
+            <input type="number" class="form-control" formControlName="discountPercent">
+          </div>
+
+        </form>
+
+        <div class="text-danger mt-2">{{ addError }}</div>
+        <div class="text-success mt-2">{{ addSuccess }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary px-4" data-bs-dismiss="modal">Hủy</button>
+        <button class="btn btn-primary px-4" (click)="confirmAdd()">Lưu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= UPDATE MODAL ================= -->
+<div class="modal fade" id="updateModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="fw-bold mb-0">Cập nhật sản phẩm</h5>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="updateForm" class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tên sản phẩm</label>
+            <input class="form-control" formControlName="name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Danh mục</label>
+            <select class="form-select" formControlName="categoryId">
+              <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Trạng thái</label>
+            <select class="form-select" formControlName="status">
+              <option [value]="ProductStatus.AVAILABLE">Còn hàng</option>
+              <option [value]="ProductStatus.OUT_OF_STOCK">Hết hàng</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Mô tả</label>
+            <textarea rows="3" class="form-control" formControlName="description"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Số lượng</label>
+            <input type="number" class="form-control" formControlName="quantity">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Giá</label>
+            <input type="number" class="form-control" formControlName="price">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Giảm (%)</label>
+            <input type="number" class="form-control" formControlName="discountPercent">
+          </div>
+
+        </form>
+
+        <div class="text-danger mt-2">{{ errorMessage }}</div>
+        <div class="text-success mt-2">{{ successMessage }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary px-4" data-bs-dismiss="modal">Hủy</button>
+        <button class="btn btn-primary px-4" (click)="confirmUpdate()">Cập nhật</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DELETE MODAL ================= -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="fw-bold mb-0">Xóa sản phẩm</h5>
+      </div>
+
+      <div class="modal-body text-center">
+        Bạn có chắc chắn muốn xóa
+        <strong class="text-danger">{{ productToDelete?.name }}</strong> ?
+      </div>
+
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary px-4" data-bs-dismiss="modal">Hủy</button>
+        <button class="btn btn-danger px-4" (click)="confirmDelete()">Xóa</button>
+      </div>
+    </div>
+  </div>
+</div>
+  
